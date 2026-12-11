@@ -1,7 +1,7 @@
 
 /* =====================================
    PIXELPOND - ONLINE FISH SHOP
-   COMPLETE STYLESHEET
+   COMPLETE CORRECTED STYLESHEET
 ===================================== */
 
 
@@ -175,11 +175,11 @@ a {
     display: none;
     min-height: 65vh;
     padding: 40px 6%;
-    animation: pageFade 0.4s ease;
 }
 
 .page.active {
     display: block;
+    animation: pageFade 0.4s ease;
 }
 
 @keyframes pageFade {
@@ -397,7 +397,6 @@ a {
 
 .product-grid {
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 25px;
@@ -611,7 +610,7 @@ a {
 
 
 /* =====================================
-   PROFILE
+   PROFILE CONTAINER
 ===================================== */
 
 .profile-container {
@@ -632,17 +631,28 @@ a {
     margin-bottom: 25px;
 }
 
+
+/* =====================================
+   PROFILE PHOTO
+===================================== */
+
 .profile-photo-container {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
 
-    margin-bottom: 25px;
+    width: 100%;
+    margin: 20px auto 35px;
+
+    text-align: center;
 }
 
+/* Profile picture */
+
 #profilePreview {
-    width: 140px;
-    height: 140px;
+    width: 150px;
+    height: 150px;
 
     object-fit: cover;
 
@@ -651,26 +661,124 @@ a {
 
     background: #e5f5f4;
 
-    margin-bottom: 15px;
+    margin: 0 auto 18px;
+
+    box-shadow: 0 5px 18px rgba(54, 214, 194, 0.18);
 }
+
+/* Upload section */
+
+.profile-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    gap: 12px;
+
+    margin: 10px auto;
+}
+
+/* Hide the original file input */
 
 #profilePhoto {
-    max-width: 100%;
-    margin-bottom: 12px;
+    display: none;
 }
 
+/* Custom Choose Photo button */
+
+.custom-file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 220px;
+
+    background: linear-gradient(
+        135deg,
+        #20cbb5,
+        #078b91
+    );
+
+    color: white;
+
+    padding: 15px 30px;
+
+    border-radius: 35px;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 5px 15px rgba(0, 150, 140, 0.20);
+}
+
+.custom-file-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #078b91,
+        #073b50
+    );
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 150, 140, 0.25);
+}
+
+/* Selected filename */
+
+#fileName {
+    display: block;
+
+    max-width: 100%;
+
+    color: #31545b;
+
+    font-size: 15px;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    padding: 5px 10px;
+}
+
+/* Remove Photo button */
+
 .remove-photo-btn {
-    padding: 9px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+
+    margin-top: 5px;
+
+    padding: 12px 25px;
 
     background: #e85d5d;
     color: white;
 
-    border-radius: 20px;
-    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
 }
 
 .remove-photo-btn:hover {
     background: #c94343;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(232, 93, 93, 0.25);
 }
 
 
@@ -993,7 +1101,7 @@ footer p {
 @media (max-width: 600px) {
 
     body {
-        padding-bottom: 65px;
+        padding-bottom: 75px;
         background-attachment: scroll;
     }
 
@@ -1058,6 +1166,27 @@ footer p {
     .profile-container,
     .content-card {
         padding: 20px;
+    }
+
+    .profile-photo-container {
+        margin-bottom: 30px;
+    }
+
+    #profilePreview {
+        width: 135px;
+        height: 135px;
+    }
+
+    .custom-file-btn {
+        width: 100%;
+        max-width: 260px;
+        padding: 14px 20px;
+        font-size: 16px;
+    }
+
+    .remove-photo-btn {
+        width: 100%;
+        max-width: 220px;
     }
 
     #customer-orders,
@@ -1155,36 +1284,13 @@ footer p {
     .product-card img {
         height: 190px;
     }
-}
-/* PROFILE PHOTO UPLOAD */
-.profile-upload {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: 15px auto;
-}
 
-.custom-file-btn {
-    background: linear-gradient(135deg, #20cbb5, #078b91);
-    color: white;
-    padding: 13px 28px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 150, 140, 0.2);
-}
+    .profile-container {
+        padding: 15px;
+    }
 
-.custom-file-btn:hover {
-    background: #087b80;
-    transform: translateY(-2px);
-}
-
-#fileName {
-    color: #31545b;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-    text-align: center;
+    .custom-file-btn {
+        font-size: 14px;
+        min-width: 0;
+    }
 }
