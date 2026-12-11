@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#073b50">
+
+    <title>PixelPond | Online Fish Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         HEADER AND NAVIGATION
+    ====================================== -->
+
+    <header class="main-header">
+
+        <a href="#" class="logo" onclick="showPage('home'); return false;">
+            🐠 <span>PixelPond</span>
+        </a>
+
+        <nav class="top-nav">
+
+            <button class="nav-btn active"
+                onclick="showPage('home', this)">
+                Home
+            </button>
+
+            <button class="nav-btn"
+                onclick="showPage('fish-shop', this)">
+                Fish Shop
+            </button>
+
+            <button class="nav-btn"
+                onclick="showPage('materials', this)">
+                Fish Materials
+            </button>
+
+            <button class="nav-btn"
+                onclick="showPage('about', this)">
+                About
+            </button>
+
+            <button class="nav-btn"
+                onclick="showPage('contact', this)">
+                Contact
+            </button>
+
+            <button class="nav-btn cart-nav"
+                onclick="showCart()">
+                🛒 Cart <span id="cart-count">0</span>
+            </button>
+
+            <button class="nav-btn profile-nav"
+                onclick="showPage('profile', this)">
+                👤 Profile
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main>
+
+        <!-- =====================================
+             HOME PAGE
+        ====================================== -->
+
+        <section id="home" class="page active">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        WELCOME TO PIXELPOND
+                    </span>
+
+                    <h1>
+                        Discover the Beauty of the Underwater World
+                    </h1>
+
+                    <p>
+                        Find beautiful aquarium fish and quality fish
+                        supplies to create your own aquatic paradise.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <button class="primary-btn"
+                            onclick="showPage('fish-shop')">
+                            Explore Fish
+                        </button>
+
+                        <button class="secondary-btn"
+                            onclick="showPage('materials')">
+                            Shop Materials
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOME CATEGORIES -->
+
+            <div class="section-heading">
+
+                <span>EXPLORE PIXELPOND</span>
+
+                <h2>Everything for Your Aquarium</h2>
+
+                <p>
+                    Discover our fish collection and aquarium essentials.
+                </p>
+
+            </div>
+
+
+            <div class="home-categories">
+
+                <div class="category-card"
+                    onclick="showPage('fish-shop')">
+
+                    <div class="category-icon">🐠</div>
+
+                    <h3>Beautiful Fish</h3>
+
+                    <p>
+                        Explore our collection of aquarium fish.
+                    </p>
+
+                    <button class="text-btn">
+                        Shop Fish →
+                    </button>
+
+                </div>
+
+
+                <div class="category-card"
+                    onclick="showPage('materials')">
+
+                    <div class="category-icon">🫧</div>
+
+                    <h3>Fish Materials</h3>
+
+                    <p>
+                        Find useful supplies for your aquarium.
+                    </p>
+
+                    <button class="text-btn">
+                        Shop Materials →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOME SEARCH -->
+
+            <div class="section-heading">
+
+                <span>START SHOPPING</span>
+
+                <h2>Find Your Favorite Fish</h2>
+
+            </div>
+
+
+            <div class="home-search-wrap">
+
+                <input
+                    type="search"
+                    id="home-search"
+                    placeholder="Search for fish..."
+                    oninput="searchProducts('home-search', 'fish-grid')"
+                    onfocus="showPage('fish-shop')"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FISH SHOP PAGE
+        ====================================== -->
+
+        <section id="fish-shop" class="page">
+
+            <div class="page-banner">
+
+                <span>OUR FISH COLLECTION</span>
+
+                <h1>Find Your Perfect Fish</h1>
+
+                <p>
+                    Explore colorful and beautiful aquarium fish.
+                </p>
+
+            </div>
+
+
+            <div class="shop-tools">
+
+                <input
+                    type="search"
+                    id="fish-search"
+                    placeholder="🔍 Search fish..."
+                    oninput="searchProducts('fish-search', 'fish-grid')"
+                >
+
+            </div>
+
+
+            <div id="fish-empty"
+                class="empty-message"
+                hidden>
+
+                No fish found. Try another search.
+
+            </div>
+
+
+            <div id="fish-grid" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             FISH MATERIALS PAGE
+        ====================================== -->
+
+        <section id="materials" class="page">
+
+            <div class="page-banner">
+
+                <span>AQUARIUM ESSENTIALS</span>
+
+                <h1>Fish Materials</h1>
+
+                <p>
+                    Everything you need for a healthy aquarium.
+                </p>
+
+            </div>
+
+
+            <div class="shop-tools">
+
+                <input
+                    type="search"
+                    id="materials-search"
+                    placeholder="🔍 Search materials..."
+                    oninput="searchProducts('materials-search', 'materials-grid')"
+                >
+
+            </div>
+
+
+            <div id="material-empty"
+                class="empty-message"
+                hidden>
+
+                No materials found. Try another search.
+
+            </div>
+
+
+            <div id="materials-grid" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT PAGE
+        ====================================== -->
+
+        <section id="about" class="page">
+
+            <div class="page-banner">
+
+                <span>GET TO KNOW US</span>
+
+                <h1>About PixelPond</h1>
+
+                <p>
+                    Your online destination for aquarium fish and supplies.
+                </p>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h2>Welcome to PixelPond!</h2>
+
+                <p>
+                    PixelPond is an online fish shop created for aquarium
+                    enthusiasts. Our goal is to make it easier to explore
+                    beautiful aquarium fish and find useful fish materials.
+                </p>
+
+                <p>
+                    Whether you are starting your first aquarium or adding
+                    new fish to your collection, PixelPond is here to help
+                    you discover your underwater world.
+                </p>
+
+
+                <div class="about-features">
+
+                    <div>🐠 Beautiful Fish</div>
+
+                    <div>🫧 Aquarium Supplies</div>
+
+                    <div>🛒 Easy Shopping</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT PAGE
+        ====================================== -->
+
+        <section id="contact" class="page">
+
+            <div class="page-banner">
+
+                <span>WE ARE HERE TO HELP</span>
+
+                <h1>Contact Us</h1>
+
+                <p>
+                    Have questions? Send us a message.
+                </p>
+
+            </div>
+
+
+            <div class="content-card contact-card">
+
+                <form id="contact-form">
+
+                    <label for="contact-name">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contact-name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+
+                    <label for="contact-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contact-email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+
+                    <label for="contact-message">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="contact-message"
+                        rows="5"
+                        placeholder="Write your message..."
+                        required
+                    ></textarea>
+
+
+                    <button type="submit" class="primary-btn">
+                        Send Message
+                    </button>
+
+                </form>
+
+
+                <p class="contact-note">
+                    This demo form does not send messages to a real email address.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROFILE PAGE
+        ====================================== -->
+
+        <section id="profile" class="page">
+
+            <div class="page-banner">
+
+                <span>YOUR ACCOUNT</span>
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage your personal information.
+                </p>
+
+            </div>
+
+
+            <div class="content-card profile-card">
+
+
+                <!-- PROFILE PHOTO -->
+
+                <div class="profile-photo-section">
+
+                    <img
+                        id="profilePreview"
+                        src="https://placehold.co/150x150?text=Profile"
+                        alt="Profile photo"
+                    >
+
+
+                    <label
+                        for="profilePhoto"
+                        class="upload-photo-btn">
+
+                        Change Photo
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="profilePhoto"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <button
+                        type="button"
+                        class="remove-photo-btn"
+                        onclick="removeProfilePhoto()">
+
+                        Remove Photo
+
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE INFORMATION -->
+
+                <form id="profile-form">
+
+                    <label for="profile-name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile-name"
+                        placeholder="Enter your name"
+                    >
+
+
+                    <label for="profile-email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="profile-email"
+                        placeholder="Enter your email"
+                    >
+
+
+                    <label for="profile-phone">
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="profile-phone"
+                        placeholder="Enter your contact number"
+                    >
+
+
+                    <label for="profile-address">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="profile-address"
+                        rows="3"
+                        placeholder="Enter your address"
+                    ></textarea>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        Save Profile
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         SHOPPING CART MODAL
+    ====================================== -->
+
+    <div id="cart-modal" class="modal">
+
+        <div class="cart-box">
+
+
+            <!-- CART HEADER -->
+
+            <div class="cart-header">
+
+                <h2>🛒 My Shopping Cart</h2>
+
+                <button
+                    class="close-btn"
+                    onclick="closeCart()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <!-- CART ITEMS -->
+
+            <div id="cart-items" class="cart-items"></div>
+
+
+            <!-- CART FOOTER -->
+
+            <div class="cart-footer">
+
+                <h3>
+                    Total:
+                    <span id="total">₱0.00</span>
+                </h3>
+
+
+                <button
+                    class="primary-btn checkout-btn"
+                    onclick="checkout()">
+
+                    Proceed to Checkout
+
+                </button>
+
+
+                <button
+                    class="clear-btn"
+                    onclick="clearCart()">
+
+                    Clear Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         MOBILE BOTTOM NAVIGATION
+    ====================================== -->
+
+    <nav class="bottom-nav">
+
+        <button
+            onclick="showPage('home')"
+            class="bottom-nav-item">
+
+            🏠
+            <span>Home</span>
+
+        </button>
+
+
+        <button
+            onclick="showPage('fish-shop')"
+            class="bottom-nav-item">
+
+            🐠
+            <span>Fish</span>
+
+        </button>
+
+
+        <button
+            onclick="showCart()"
+            class="bottom-nav-item">
+
+            🛒
+            <span>Cart</span>
+
+            <small id="bottom-cart-count">0</small>
+
+        </button>
+
+
+        <button
+            onclick="showPage('materials')"
+            class="bottom-nav-item">
+
+            🫧
+            <span>Materials</span>
+
+        </button>
+
+
+        <button
+            onclick="showPage('profile')"
+            class="bottom-nav-item">
+
+            👤
+            <span>Profile</span>
+
+        </button>
+
+    </nav>
+<button onclick="showPage('admin-orders', this)">
+    Manage Orders
+</button>
+<!-- CHECKOUT MODAL -->
+<div id="checkout-modal" class="checkout-modal">
+    <div class="checkout-box">
+        <button class="close-btn" onclick="closeCheckout()">×</button>
+
+        <h2>Complete Your Order</h2>
+        <p>Enter your delivery information.</p>
+
+        <form id="checkout-form" onsubmit="placeOrder(event)">
+
+            <label>Full Name</label>
+            <input type="text" id="delivery-name" required>
+
+            <label>Contact Number</label>
+            <input type="tel" id="delivery-phone" required>
+
+            <label>Email Address</label>
+            <input type="email" id="delivery-email" required>
+
+            <label>Complete Delivery Address</label>
+            <textarea id="delivery-address"
+                placeholder="House number, street, barangay, city, province"
+                required></textarea>
+
+            <label>Payment Method</label>
+            <select id="payment-method" required>
+                <option value="">Select payment method</option>
+                <option value="GCash">GCash</option>
+                <option value="Maya">Maya</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+
+            <div class="delivery-summary">
+                <h3>Order Summary</h3>
+                <p id="checkout-total">Total: ₱0.00</p>
+                <p>Delivery fee: To be confirmed</p>
+            </div>
+
+            <button type="submit" class="place-order-btn">
+                Place Order
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- CUSTOMER ORDERS PAGE -->
+<section id="orders" class="page">
+    <div class="orders-container">
+        <h2>My Orders</h2>
+        <p>Check your order history and delivery status.</p>
+        <div id="customer-orders"></div>
+    </div>
+</section>
+
+<!-- ADMIN ORDER MANAGEMENT -->
+<section id="admin-orders" class="page">
+    <div class="orders-container">
+        <h2>Manage Customer Orders</h2>
+        <p>Review orders and update delivery status.</p>
+        <div id="admin-order-list"></div>
+    </div>
+</section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        <h2>🐠 PixelPond</h2>
+
+        <p>
+            Discover your own underwater paradise.
+        </p>
+
+        <p class="copyright">
+            © 2026 PixelPond. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
